@@ -2,8 +2,9 @@
 import { NAV_LINKS, SITE_TITLE } from '../consts';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { normalizePath } from '../utils';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = normalizePath(Astro.url.pathname);
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 ---
 
@@ -12,7 +13,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
     class="border-line bg-surface/85 shadow-card mx-auto flex max-w-site flex-wrap items-center gap-x-2 rounded-3xl border px-3 py-2 backdrop-blur lg:rounded-full"
   >
     <a href="/" aria-label={`${SITE_TITLE}, home`} class="block shrink-0 rounded-xl transition-transform duration-200 hover:scale-105">
-      <Logo class="size-10" />
+      <Logo class="size-11" />
     </a>
 
     <div class="ml-auto flex items-center gap-2 lg:order-last lg:ml-2">
@@ -23,7 +24,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
         aria-expanded="false"
         aria-controls="site-nav"
         aria-label="Open menu"
-        class="border-line bg-surface-alt text-ink group grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors duration-200 hover:bg-accent-soft lg:hidden"
+        class="border-line bg-surface-alt text-ink group grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors duration-200 hover:bg-accent-soft lg:hidden"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-none stroke-current group-aria-expanded:hidden" stroke-width="2" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16"></path>

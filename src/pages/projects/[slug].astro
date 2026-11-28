@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import EntryDetail from '../../components/EntryDetail.astro';
 import { formatPeriod } from '../../utils';
+import { SITE_TITLE } from '../../consts';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -12,9 +13,21 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { title, description, date, endDate, technologies, category, cover, coverAlt, coverFit, repo, demo } = project.data;
 const { Content } = await render(project);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: title,
+  description,
+  dateCreated: date.toISOString().slice(0, 10),
+  programmingLanguage: technologies,
+  author: { '@type': 'Person', name: SITE_TITLE },
+  ...(repo && { codeRepository: repo }),
+  ...(demo && { url: demo }),
+};
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} {structuredData}>
   <EntryDetail
     {title}
     backHref="/projects"

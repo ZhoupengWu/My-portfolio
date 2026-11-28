@@ -1,6 +1,6 @@
 ---
 title: Paint Minimale
-description: A tiny paint program written in C++ with SFML.
+description: "A tiny paint program written in C++ with SFML: draw with the left mouse button, erase with the right."
 date: 2025-10-01
 technologies: [C++, SFML]
 category: Desktop app
