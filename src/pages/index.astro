@@ -2,13 +2,28 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { SITE_TITLE, SOCIALS } from '../consts';
 
 const featured = (await getCollection('projects', ({ data }) => !data.draft && data.featured))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const url = Astro.site?.href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: SITE_TITLE, inLanguage: 'en', ...(url && { url }) },
+    {
+      '@type': 'Person',
+      name: SITE_TITLE,
+      ...(url && { url }),
+      ...(SOCIALS.length > 0 && { sameAs: SOCIALS.map((s) => s.href) }),
+    },
+  ],
+};
 ---
 
-<Base>
+<Base {structuredData}>
   <section class="container-site pt-20 pb-8 text-center">
     <p class="text-h3 m-0 text-2xl">Hi, I'm</p>
     <h1>Wu</h1>

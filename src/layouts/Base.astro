@@ -4,15 +4,23 @@ import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { normalizePath } from '../utils';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search results (used by the 404 page). */
+  noindex?: boolean;
+  /** schema.org data, written as JSON-LD. */
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const { title, description = SITE_DESCRIPTION, noindex = false, structuredData } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | Portfolio`;
+
+// Absolute URLs need the site URL (SITE_URL or Vercel's production domain); without it they are left out.
+const canonical = Astro.site && !noindex ? new URL(normalizePath(Astro.url.pathname), Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL('/og-image.png', Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -23,13 +31,39 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE_TITLE} />
+    {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {
+      ogImage && (
+        <>
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={`${SITE_TITLE}, portfolio`} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <meta name="theme-color" content="#ffffbf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12102a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {Astro.site && <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <script is:inline>
       // Set the theme before first paint to avoid a flash: saved choice, else the OS preference.
       (() => {

@@ -1,7 +1,7 @@
 import { PUBLIC_EMAIL, PUBLIC_GITHUB_URL, PUBLIC_INSTAGRAM_URL, PUBLIC_LOCATION, PUBLIC_TIKTOK_URL } from 'astro:env/client';
 
 export const SITE_TITLE = 'Wu Zhoupeng';
-export const SITE_DESCRIPTION = "Wu Zhoupeng's portfolio";
+export const SITE_DESCRIPTION = 'Portfolio of Wu Zhoupeng: projects, learning repositories and skills.';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
