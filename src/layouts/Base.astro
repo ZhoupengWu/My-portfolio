@@ -18,7 +18,7 @@ interface Props {
 const { title, description = SITE_DESCRIPTION, noindex = false, structuredData } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | Portfolio`;
 
-// Absolute URLs need the site URL (SITE_URL or Vercel's production domain); without it they are left out.
+// Absolute URLs need the site URL (SITE_URL); without it they are left out.
 const canonical = Astro.site && !noindex ? new URL(normalizePath(Astro.url.pathname), Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL('/og-image.png', Astro.site).href : undefined;
 ---
