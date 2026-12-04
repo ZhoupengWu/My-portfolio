@@ -16,8 +16,6 @@ featured: true
 
 Iter Rectum is an educational game that fights cyberbullying and helps players protect their privacy online. The player walks along a road split into three lanes, and each lane holds a different answer to the question on screen. Choosing the right one earns points; choosing the wrong one explains why, so every mistake is a chance to learn.
 
-The game text is in Italian.
-
 ### Features
 
 - **Three-lane gameplay:** move between lanes with the arrow keys, or with on-screen buttons on mobile.

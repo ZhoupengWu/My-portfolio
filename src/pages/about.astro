@@ -5,7 +5,7 @@ import profile from '../assets/profile.jpg';
 import { LOCATION } from '../consts';
 ---
 
-<Base title="About" description={`About Wu Zhoupeng${LOCATION ? `, a developer from ${LOCATION}` : ''}.`}>
+<Base title="About" description={`About Wu Zhoupeng${LOCATION ? `, a student from ${LOCATION}` : ''}.`}>
   <section class="container-site flex flex-col items-center gap-8 pt-16 md:flex-row">
     <Image
       src={profile}
@@ -13,12 +13,12 @@ import { LOCATION } from '../consts';
       widths={[400, 640, 800]}
       sizes="(min-width: 48rem) 20rem, 90vw"
       loading="eager"
-      class="shadow-card aspect-[4/3] w-full max-w-sm shrink-0 rounded-card object-cover md:w-80"
+      class="shadow-card aspect-4/3 w-full max-w-sm shrink-0 rounded-card object-cover md:w-80"
     />
     <div>
       <h1 class="sr-only">About</h1>
       <p class="max-w-2xl text-[1.35rem]">
-        {LOCATION ? `I'm a developer from ${LOCATION}.` : "I'm a developer."} I enjoy turning ideas into small, working projects.
+        {LOCATION ? `I'm a student from ${LOCATION}.` : "I'm a student."} I enjoy turning ideas into small, working projects.
       </p>
     </div>
   </section>

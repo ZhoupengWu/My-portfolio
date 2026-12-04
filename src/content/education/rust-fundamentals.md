@@ -10,7 +10,7 @@ repo: https://github.com/ZhoupengWu/rust-fundamentals
 
 ## About the repository
 
-A practical and theoretical path through the basics of Rust, organized by the chapters of the official [*The Rust Programming Language*](https://doc.rust-lang.org/book/) book. Every topic has its own Cargo project, and the README works as a complete review guide covering the theory, compiler rules, memory model and syntax. It is written in Italian.
+A practical and theoretical path through the basics of Rust, organized by the chapters of the official [*The Rust Programming Language*](https://doc.rust-lang.org/book/) book. Every topic has its own Cargo project, and the README works as a complete review guide covering the theory, compiler rules, memory model and syntax.
 
 ### What it covers so far
 
