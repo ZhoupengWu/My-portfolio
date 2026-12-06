@@ -24,7 +24,7 @@ const variants = (weight) =>
 // https://astro.build/config
 export default defineConfig({
   site,
-  // One URL per page, without a trailing slash. Astro writes `about.html`, and Cloudflare Pages serves it at `/about`.
+  // One URL per page, without a trailing slash. Astro writes `about.html`, and Cloudflare serves it at `/about` (`html_handling` in `wrangler.jsonc`).
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],

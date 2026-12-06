@@ -1,0 +1,14 @@
+// Cloudflare Workers configuration. The site is static, so there is no Worker code: the build output
+// is served as static assets. See https://developers.cloudflare.com/workers/static-assets/
+{
+  // Must match the name of the Worker in the Cloudflare dashboard.
+  "name": "my-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get 404.html.
+    "not_found_handling": "404-page",
+    // One address per page: /about serves about.html, and /about.html and /about/ redirect to /about.
+    "html_handling": "drop-trailing-slash"
+  }
+}

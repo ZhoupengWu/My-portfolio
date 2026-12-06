@@ -23,7 +23,7 @@ Consult these guides before working on related tasks:
 
 ## Project overview
 
-Personal portfolio of Wu Zhoupeng, a static Astro site deployed on Cloudflare Pages. Site language: English only.
+Personal portfolio of Wu Zhoupeng, a static Astro site deployed on Cloudflare (a Worker serving the static build, configured in `wrangler.jsonc` and built by Workers Builds). Site language: English only.
 
 ### Layout
 

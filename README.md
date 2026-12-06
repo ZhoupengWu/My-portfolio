@@ -1,6 +1,6 @@
 # Wu Zhoupeng — Portfolio
 
-Personal portfolio built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). Static output, deployed on Cloudflare Pages.
+Personal portfolio built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). Static output, served by Cloudflare.
 
 ## Structure
 
@@ -69,7 +69,7 @@ cp .env.example .env
 | `PUBLIC_INSTAGRAM_URL` | Instagram link in the footer      |
 | `PUBLIC_TIKTOK_URL`    | TikTok link in the footer         |
 
-All of them are optional: a missing variable hides the related content instead of breaking the build. `.env` is git-ignored, so on Cloudflare Pages add the same variables in the project's **Settings**, under the environment variables. They are read at build time, so a change only shows after a new deployment. The values still end up in the generated HTML, so only use public information.
+All of them are optional: a missing variable hides the related content instead of breaking the build. `.env` is git-ignored, so on Cloudflare add the same variables to the Worker, in **Settings → Variables and secrets**, as **build** variables. They are read at build time, so a change only shows after a new deployment. The values still end up in the generated HTML, so only use public information.
 
 ## Commands
 
@@ -89,29 +89,31 @@ All of them are optional: a missing variable hides the related content instead o
 - **Sitemap**: `@astrojs/sitemap` writes `sitemap-index.xml` at build time (404 excluded), only when the site URL is known.
 - **Social preview**: `public/og-image.png` (1200x630) is shared by every page.
 - **Icons and manifest**: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest` in `public/`.
-- **URLs**: one address per page, without `.html` or a trailing slash (`/projects`, `/projects/iter-rectum`). Astro writes one `.html` file per page (`trailingSlash: 'never'`, `build.format: 'file'`) and Cloudflare Pages serves each at its clean URL; canonical links and the sitemap use the same form. Response headers (security headers and long-lived caching of the hashed files in `/_astro/`) live in `public/_headers`.
+- **URLs**: one address per page, without `.html` or a trailing slash (`/projects`, `/projects/iter-rectum`). Astro writes one `.html` file per page (`trailingSlash: 'never'`, `build.format: 'file'`) and Cloudflare serves each at its clean URL; canonical links and the sitemap use the same form. Response headers (security headers and long-lived caching of the hashed files in `/_astro/`) live in `public/_headers`.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-Node.js 22.23.4 or newer is required (Astro 7); `.node-version` pins it for the build.
+The site is static: `wrangler.jsonc` tells Cloudflare to serve the `dist` folder as static assets (there is no Worker code), with `404.html` for unknown addresses and one clean URL per page (`html_handling: "drop-trailing-slash"`). The Worker is built from Git by **Workers Builds**. Node.js 22.23.4 or newer is required (Astro 7); `.node-version` pins it.
 
-### From the dashboard (recommended)
+### Setup (dashboard)
 
-1. In the Cloudflare dashboard open **Workers & Pages**, create an application and choose **Pages**, then **Connect to Git** and pick this repository.
-2. Choose the project name (the site will be at `<name>.pages.dev`) and `main` as the production branch.
-3. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`, root directory empty.
-4. Add the environment variables, at least for **Production**: `PUBLIC_LOCATION`, `PUBLIC_GITHUB_URL`, `PUBLIC_INSTAGRAM_URL`, `PUBLIC_TIKTOK_URL` and, if you want it on Contact, `PUBLIC_EMAIL`. If the build complains about the Node version, also set `NODE_VERSION` to `22.23.4`.
-5. **Save and Deploy**. From then on every push to `main` redeploys the site, and every other branch or pull request gets its own preview deployment.
-6. Custom domain: **Custom domains** in the project, then add `zhoupengwux.it` (and `www.zhoupengwux.it`, redirected to the bare domain). Nothing needs to change in the code: the site URL already is `https://zhoupengwux.it`.
+1. In the Cloudflare dashboard open **Workers & Pages**, create an application, connect this GitHub repository and use `main` as the production branch.
+2. The project name must be the same as `name` in `wrangler.jsonc` (`my-portfolio`).
+3. Build settings: build command `npm run build`, deploy command `npx wrangler deploy`, root directory empty.
+4. Add the build variables: `PUBLIC_LOCATION`, `PUBLIC_GITHUB_URL`, `PUBLIC_INSTAGRAM_URL`, `PUBLIC_TIKTOK_URL` and, if you want it on Contact, `PUBLIC_EMAIL`. If the build complains about the Node version, also set `NODE_VERSION` to `22.23.4`.
+5. Every push to `main` redeploys the site; other branches and pull requests get a build check on GitHub.
+6. Custom domain: in the Worker's **Settings → Domains & Routes** add `zhoupengwux.it` (and `www.zhoupengwux.it`, redirected to the bare domain). Nothing needs to change in the code: the site URL already is `https://zhoupengwux.it`.
+
+Build variables are read at build time, so a change only shows after a new build.
 
 ### From the command line
 
 ```sh
 npm run build
-npx wrangler pages deploy dist --project-name <name>
+npx wrangler deploy
 ```
 
-`npx wrangler pages dev dist` serves the build locally the way Pages does (clean URLs, `_headers`, the 404 page), which is the closest check before deploying.
+`npx wrangler dev` serves the build locally the way Cloudflare does (clean URLs, `_headers`, the 404 page), which is the closest check before deploying.
 
 ### After the first deploy
 
