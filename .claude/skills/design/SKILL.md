@@ -51,7 +51,7 @@ The palette is switched with `data-theme="light|dark"` on `<html>`. An inline sc
 - **Education page** (`education/index.astro` with `EducationCard.astro`): one wide card per learning repo, in-progress first (group headings only appear when there is more than one group). Left, a tile with the language name on `bg-accent-soft` (a strip on top on mobile); right, a status pill (colored dot plus label) with the start date, the `h2` title, description, secondary technologies, a "Covered so far" list of `topics` as outlined pills, and Details and GitHub buttons.
 - **Card** (`ProjectCard.astro`, used on Home): white surface, `rounded-card`, `shadow-card`, lifts with `-translate-y-2` on hover and focus-within. Takes `href`, `title`, `description`, `label`, `technologies`, and an optional cover. Without a cover it shows the initial letter on `bg-accent-soft`.
 - **Cover images**: `coverFit: cover` crops to 200px height; `coverFit: contain` puts a logo on white with padding. Images live in `src/assets/projects/` and go through `astro:assets`.
-- **Detail page** (`EntryDetail.astro`): back link, `h1`, cover, Markdown body on the left, a "Details" sidebar and the GitHub/demo buttons on the right.
+- **Detail page** (`EntryDetail.astro`): back link, `h1`, then cover, details and text. The source order is cover, "Details" card, text, so on mobile the details (date, technologies, category or status, GitHub and demo buttons) sit right after the cover, as a card, instead of at the bottom. From `md` up the details are a plain right-hand column beside the cover and the text. "Details" is an `h2` styled like an `h3`, so the heading order stays `h1`, `h2`, `h3`. Shared by project and education pages.
 - **Buttons**: `.btn` (filled `bg-btn`: indigo in light, a lighter indigo in dark so it stays visible; pink on hover) and `.btn-outline`. Both are pill-shaped and lift slightly on hover.
 - **Pills** (technology tags): `bg-surface-alt rounded-full px-2.5 py-0.5 text-xs`.
 - **Skills page** (`skills.astro`): one section per group (an `h2`, then a `grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]` of small cards). Each card has the skill name in bold, a "Learning" pill when only education repos use it, and "Used in" links to the projects and repos that list it. Content comes from `src/data/skills.ts` plus the `technologies` of every entry.
@@ -74,7 +74,7 @@ Short transitions (150-300ms) on `transform` and `color` only. `global.css` alre
 - Visible focus (a global fucsia outline is set; do not remove it).
 - Alt text on every image; decorative elements get `aria-hidden="true"`.
 - Link text makes sense out of context ("View on GitHub", not "here").
-- Color is never the only signal; contrast is acceptable in both themes.
+- Color is never the only signal. Text contrast must reach WCAG AA (4.5:1, or 3:1 for text of 24px or more) in both themes; the light `--h3` is a deeper pink than the brand fucsia for that reason, and the brand colors are for accents, not for small text.
 - Interactive elements are reachable and usable with the keyboard; icon-only buttons have an `aria-label` and set `aria-expanded` when they open something.
 
 ## Before finishing a UI change

@@ -1,4 +1,4 @@
-# Response headers for Cloudflare Pages (this file is copied to the root of the build output).
+# Response headers for Cloudflare (this file is copied to the root of the build output, which Workers serves as static assets).
 
 /*
   X-Content-Type-Options: nosniff
