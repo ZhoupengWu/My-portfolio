@@ -36,11 +36,11 @@ const chipClass =
           {/* Shown by the script below; without JavaScript every project is listed and there is no filter. */}
           <div id="project-filters" hidden role="group" aria-label="Filter projects by category" class="mb-10 flex flex-wrap justify-center gap-2">
             <button type="button" data-filter="all" aria-pressed="true" class={chipClass}>
-              All <span class="text-muted font-normal">{projects.length}</span>
+              All <span class="font-normal opacity-75">{projects.length}</span>
             </button>
             {[...categories].map(([slug, { label, count }]) => (
               <button type="button" data-filter={slug} aria-pressed="false" class={chipClass}>
-                {label} <span class="text-muted font-normal">{count}</span>
+                {label} <span class="font-normal opacity-75">{count}</span>
               </button>
             ))}
           </div>

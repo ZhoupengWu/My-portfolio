@@ -23,42 +23,44 @@ const fitClass = coverFit === 'contain' ? 'bg-white object-contain p-8' : '';
   <p><a href={backHref}>&larr; {backLabel}</a></p>
   <h1>{title}</h1>
 
-  <div class="grid gap-8 md:grid-cols-[2fr_1fr]">
-    <div>
-      {
-        cover && (
-          <Image
-            src={cover}
-            alt={coverAlt ?? title}
-            widths={[600, 1000]}
-            sizes="(min-width: 48rem) 40rem, 100vw"
-            loading="eager"
-            class:list={['mb-6 w-full rounded-card', fitClass]}
-          />
-        )
-      }
-      <div
-        class="[&_a]:underline [&_code]:bg-surface-alt [&_code]:rounded [&_code]:px-1.5 [&_h2]:mt-6 [&_h3]:mt-5 [&_li]:mb-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5"
-      >
-        <slot />
-      </div>
-    </div>
-    <aside>
-      <h3>Details</h3>
-      <dl>
+  <!--
+    Source order is cover, details, text: on mobile the details come right after the cover.
+    From md up the details sit in the right column, beside the cover and the text.
+  -->
+  <div class="grid gap-x-8 gap-y-6 md:grid-cols-[2fr_1fr]">
+    {
+      cover && (
+        <Image
+          src={cover}
+          alt={coverAlt ?? title}
+          widths={[600, 1000]}
+          sizes="(min-width: 48rem) 40rem, 100vw"
+          loading="eager"
+          class:list={['w-full rounded-card md:col-start-1', fitClass]}
+        />
+      )
+    }
+    <aside class="border-line bg-surface shadow-card rounded-card border p-5 md:col-start-2 md:row-span-2 md:row-start-1 md:self-start md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+      <h2 class="text-h3 mb-3 text-xl">Details</h2>
+      <dl class="m-0 mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 md:block">
         {
           details.map((d) => (
             <>
               <dt class="font-bold">{d.label}</dt>
-              <dd class="text-muted mb-3">{d.value}</dd>
+              <dd class="text-muted m-0 md:mb-3">{d.value}</dd>
             </>
           ))
         }
       </dl>
-      <p class="flex flex-wrap gap-3">
+      <p class="m-0 flex flex-wrap gap-3">
         {repo && <a class="btn" href={repo} target="_blank" rel="noopener noreferrer">View on GitHub</a>}
         {demo && <a class="btn btn-outline" href={demo} target="_blank" rel="noopener noreferrer">Live demo</a>}
       </p>
     </aside>
+    <div
+      class="md:col-start-1 [&_a]:underline [&_code]:bg-surface-alt [&_code]:rounded [&_code]:px-1.5 [&_h2]:mt-0 [&_h3]:mt-5 [&_li]:mb-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5"
+    >
+      <slot />
+    </div>
   </div>
 </article>
